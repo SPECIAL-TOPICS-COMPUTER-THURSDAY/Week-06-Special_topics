@@ -338,11 +338,43 @@ void app_main(void)
 ## 🔍 คำถามทบทวน
 
 1. **Docker vs Native Setup**: อธิบายข้อดีของการใช้ Docker เปรียบเทียบกับการติดตั้ง ESP-IDF บน host system
+ตอบ  ข้อดีของ Docker:Environment Consistency: สภาพแวดล้อมการพัฒนาเหมือนกันทุกเครื่อง ไม่มีปัญหา "works on my machine"
+
+Isolation: แยกส่วน ESP-IDF toolchain จากระบบหลัก ไม่ส่งผลกระทบต่อ system dependencies
+
+Version Management: สามารถใช้ ESP-IDF หลาย version พร้อมกันได้
+
+Quick Setup: ไม่ต้องติดตั้ง Python, CMake, toolchain ใน host system
+
+Cross-platform: ทำงานได้เหมือนกันบน Windows, macOS, Linux
+
+Clean Removal: ลบ container ได้ง่าย ไม่เหลือ residual files
+
 2. **Build Process**: อธิบายขั้นตอนการ build ของ ESP-IDF ใน Docker container ตั้งแต่ source code จนได้ binary
+ตอบ 
+Start container with volume mount
+docker run -it --rm -v $(pwd):/project espressif/idf
+
+Inside container - Set target
+idf.py set-target esp32
+
+Configure project
+idf.py menuconfig
+
+Build process
+idf.py build
+
 3. **CMake Files**: บทบาทของไฟล์ CMakeLists.txt แต่ละไฟล์คืออะไร และทำงานอย่างไรใน Docker environment?
+ตอบ CMakeLists.txt แต่ละไฟล์มีบทบาทต่างกัน โดยไฟล์ระดับ project root จะกำหนดค่าพื้นฐานและ include ESP-IDF build system ส่วนไฟล์ในแต่ละ component จะระบุ source files, include directories และ dependencies ที่จำเป็น ใน Docker environment การทำงานของ CMake จะถูกจำกัดเฉพาะไฟล์ที่ mount เข้ามาและสร้าง build artifacts ใน container
+
 4. **Git Ignore**: ไฟล์ .gitignore มีความสำคัญอย่างไรสำหรับ ESP32 project development?
+ตอบ ไฟล์ .gitignore มีความสำคัญอย่างมากสำหรับ ESP32 project เพราะ build directory มีขนาดใหญ่มากและประกอบด้วย binary files ที่เฉพาะเจาะจง platform การ ignore build artifacts, configuration backups และ IDE-specific files จะช่วยให้ repository มีขนาดเล็กและป้องกันการ commit files ที่ไม่จำเป็น
+
 5. **Container Persistence**: ข้อมูลใดบ้างที่จะหายไปเมื่อ restart container และข้อมูลใดที่จะอยู่ต่อ?
+ตอบ เมื่อ restart container ข้อมูลทั้งหมดในระบบไฟล์ของ container จะหายไป รวมถึง environment variables และ packages ที่ติดตั้งเพิ่ม แต่ข้อมูลใน mounted volumes เช่น source code, configuration files และ build output จะยังคงอยู่ต่อ การใช้ named volumes สำหรับ cache จะช่วยเพิ่มประสิทธิภาพในการ build ครั้งต่อไป
+
 6. **Development Workflow**: เปรียบเทียบ workflow การพัฒนาระหว่างการใช้ Docker กับการทำงานบน native system
+ตอบ สำหรับ development workflow การใช้ Docker จะต้องเริ่ม container ทุกครั้งและ mount working directory เข้าไป แล้วทำงานภายใน container ในขณะที่ native setup สามารถรันคำสั่งได้โดยตรงหลังจาก source environment แล้ว Docker เหมาะสำหรับ team development และ CI/CD  environment ในขณะที่ native setup เหมาะสำหรับ daily development เพราะความเร็วและการ integrate กับ IDE ที่ง่ายกว่า การใช้ hybrid approach โดย build ด้วย Docker และ flash/monitor ด้วย native tools 
 
 ## 📋 ผลลัพธ์ที่คาดหวัง
 

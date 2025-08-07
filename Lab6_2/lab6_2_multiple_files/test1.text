@@ -1,0 +1,113 @@
+root@007a6721b05a:/project/lab6_2_multiple_files# idf.py qemu 
+Adding "qemu"'s dependency "all" to list of commands with default set of options.
+Executing action: all (aliases: build)
+Running ninja in directory /project/lab6_2_multiple_files/build
+Executing "ninja all"...
+[1/4] cd /project/lab6_2_multiple_files/build/esp-idf/esptool_py && /opt/e...n-table.bin /project/lab6_2_multiple_files/build/lab6_2_multiple_files.bin 
+lab6_2_multiple_files.bin binary size 0x27d50 bytes. Smallest app partition is 0x100000 bytes. 0xd82b0 bytes (84%) free.
+[1/1] cd /project/lab6_2_multiple_files/build/bootloader/esp-idf/esptool_p...ader 0x1000 /project/lab6_2_multiple_files/build/bootloader/bootloader.bin 
+Bootloader binary size 0x66a0 bytes. 0x960 bytes (8%) free.
+[4/4] Completed 'bootloader'Executing action: qemu
+Generating flash image: /project/lab6_2_multiple_files/build/qemu_flash.bin
+esptool.py --chip=esp32 merge_bin --output=/project/lab6_2_multiple_files/build/qemu_flash.bin --fill-flash-size=2MB --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 lab6_2_multiple_files.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.9.0
+SHA digest in image updated
+Wrote 0x200000 bytes to file /project/lab6_2_multiple_files/build/qemu_flash.bin, ready to flash to offset 0x0
+Generating efuse image: /project/lab6_2_multiple_files/build/qemu_efuse.bin
+Running qemu (fg): qemu-system-xtensa -M esp32 -m 4M -drive file=/project/lab6_2_multiple_files/build/qemu_flash.bin,if=mtd,format=raw -drive file=/project/lab6_2_multiple_files/build/qemu_efuse.bin,if=none,format=raw,id=efuse -global driver=nvram.esp32.efuse,property=drive,value=efuse -global driver=timer.esp32.timg,property=wdt_disable,value=true -nic user,model=open_eth -nographic -serial mon:stdio
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6372
+load:0x40078000,len:15928
+load:0x40080400,len:3880
+entry 0x40080638
+I (961) boot: ESP-IDF v6.0-dev-1002-gbfe5caf58f 2nd stage bootloader
+I (962) boot: compile time Aug  7 2025 04:28:27
+I (963) boot: Multicore bootloader
+I (1333) boot: chip revision: v3.0
+I (1336) boot.esp32: SPI Speed      : 40MHz
+I (1336) boot.esp32: SPI Mode       : DIO
+I (1336) boot.esp32: SPI Flash Size : 2MB
+I (1394) boot: Enabling RNG early entropy source...
+I (1455) boot: Partition Table:
+I (1455) boot: ## Label            Usage          Type ST Offset   Length
+I (1456) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (1457) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (1458) boot:  2 factory          factory app      00 00 00010000 00100000
+I (1510) boot: End of partition table
+I (1892) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=09634h ( 38452) map
+I (2079) esp_image: segment 1: paddr=0001965c vaddr=3ff80000 size=00024h (    36) load
+I (2268) esp_image: segment 2: paddr=00019688 vaddr=3ffb0000 size=025e0h (  9696) load
+I (2459) esp_image: segment 3: paddr=0001bc70 vaddr=40080000 size=043a8h ( 17320) load
+I (2647) esp_image: segment 4: paddr=00020020 vaddr=400d0020 size=0f0ach ( 61612) map
+I (2870) esp_image: segment 5: paddr=0002f0d4 vaddr=400843a8 size=08c58h ( 35928) load
+I (3400) boot: Loaded app from partition at offset 0x10000
+I (3400) boot: Disabling RNG early entropy source...
+I (3474) cpu_start: Multicore app
+I (6523) cpu_start: Pro cpu start user code
+I (6525) cpu_start: cpu freq: 160000000 Hz
+I (6526) app_init: Application information:
+I (6526) app_init: Project name:     lab6_2_multiple_files
+I (6527) app_init: App version:      1
+I (6527) app_init: Compile time:     Aug  7 2025 04:28:02
+I (6528) app_init: ELF file SHA256:  bf9d978c7...
+I (6528) app_init: ESP-IDF:          v6.0-dev-1002-gbfe5caf58f
+I (6529) efuse_init: Min chip rev:     v0.0
+I (6529) efuse_init: Max chip rev:     v3.99
+I (6530) efuse_init: Chip rev:         v3.0
+I (6532) heap_init: Initializing. RAM available for dynamic allocation:
+I (6534) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (6536) heap_init: At 3FFB2EA8 len 0002D158 (180 KiB): DRAM
+I (6537) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (6538) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (6541) heap_init: At 4008D000 len 00013000 (76 KiB): IRAM
+I (6603) spi_flash: detected chip: winbond
+I (6609) spi_flash: flash io: dio
+I (6626) main_task: Started on CPU0
+I (6636) main_task: Calling app_main()
+I (6636) MAIN: 🚀 Lab 6.2: Multiple Source Files Demo
+I (6636) MAIN: 📍 Main function from file: ./main/lab6_2_multiple_files.c, line: 13
+I (6636) MAIN: ESP-IDF Version: v6.0-dev-1002-gbfe5caf58f
+I (6646) SENSOR: 🔧 Sensor initialized from file: ./main/sensor.c, line: 12
+I (6646) SENSOR: 📡 Sensor module ready for operation
+I (6646) MAIN: === Loop 0 ===
+I (6646) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (6646) SENSOR: 🌡️  Temperature: 30.9°C
+I (6656) SENSOR: 💧 Humidity: 60.9%
+I (8656) MAIN: === Loop 1 ===
+I (8656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (8656) SENSOR: 🌡️   Temperature: 25.5°C
+I (8656) SENSOR: 💧 Humidity: 69.1%
+I (10656) MAIN: === Loop 2 ===
+I (10656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (10656) SENSOR: 🌡️  Temperature: 32.5°C
+I (10656) SENSOR: 💧 Humidity: 79.6%
+I (10656) SENSOR: ✅ Sensor status check from file: ./main/sensor.c, line: 30
+I (10656) SENSOR: 📈 All sensors operating normally
+I (12656) MAIN: === Loop 3 ===
+I (12656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (12656) SENSOR: 🌡️  Temperature:  30.7°C
+I (12656) SENSOR: 💧 Humidity: 80.9%
+I (14656) MAIN: === Loop 4 ===
+I (14656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (14656) SENSOR: 🌡️  Temperature: 27.0°C
+I (14656) SENSOR: 💧 Humidity: 62.6%
+I (16656) MAIN: === Loop 5 ===
+I (16656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (16656) SENSOR: 🌡️  Tem perature: 30.0°C
+I (16656) SENSOR: 💧 Humidity: 84.7%
+I (16656) SENSOR: ✅ Sensor status check from file: ./main/sensor.c, line: 30
+I (16656) SENSOR: 📈 All sensors operating normally
+I (18656) MAIN: === Loop 6 ===
+I (18656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (18656) SENSOR: 🌡️  Tem perature: 34.1°C
+I (18656) SENSOR: 💧 Humidity: 85.3%
+I (20656) MAIN: === Loop 7 ===
+I (20656) SENSOR: 📊 Reading sensor data from file: ./main/sensor.c, line: 18
+I (20656) SENSOR: 🌡️  Tempera ture: 26.9°C
+I (20656) SENSOR: 💧 Humidity: 70.5%

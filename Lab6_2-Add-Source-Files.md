@@ -661,12 +661,24 @@ Lab6_2/
 ## 🔍 คำถามทบทวน
 
 1. **Multiple Source Files**: เหตุใดต้องแยก source code เป็นหลายไฟล์?
+ตอบ การแยก source code เป็นหลายไฟล์ เพราะช่วยให้โค้ดมีความชัดเจน อ่านง่าย และบำรุงรักษาง่ายขึ้น แทนที่จะมีโค้ดหลายพันบรรทัดในไฟล์เดียว การแยกตามหน้าที่ทำให้นักพัฒนาหลายคนทำงานร่วมกันได้โดยไม่ conflict และสามารถ reuse โค้ดในโปรเจ็กต์อื่นได้ง่าย
+
 2. **CMakeLists.txt Management**: การเพิ่มไฟล์ source ใหม่ต้องแก้ไขอะไรบ้าง?
+ตอบ เมื่อเพิ่มไฟล์ source ใหม่ ต้องแก้ไข CMakeLists.txt โดยเพิ่มชื่อไฟล์ใหม่ในส่วน SRCS เช่น จาก "main.c" เป็น "main.c" "sensor.c" "display.c" หากมีไฟล์ header ใหม่ที่อยู่ใน directory อื่น ก็ต้องเพิ่ม path ใน INCLUDE_DIRS และถ้าใช้ external components ก็ต้องระบุใน REQUIRES หรือ PRIV_REQUIRES ตามความจำเป็น
+
 3. **Header Files**: บทบาทของไฟล์ .h คืออะไร และทำไมต้องมี?
+ตอบ Header files (.h) มีบทบาทสำคัญในการประกาศ function prototypes, constants, และ data structures ที่ต้องการ share ระหว่างไฟล์ต่างๆ มันทำหน้าที่เป็น interface ที่บอกว่าแต่ละโมดูลมี functions อะไรให้เรียกใช้บ้าง โดยไม่ต้องเปิดดู implementation ใน .c file การมี header files ทำให้ compiler ตรวจสอบ type safety และช่วยให้ linker รู้ว่าต้อง link functions จากไฟล์ไหน
+
 4. **Include Directories**: เหตุใด CMakeLists.txt ต้องระบุ INCLUDE_DIRS?
+ตอบ INCLUDE_DIRS ใน CMakeLists.txt จำเป็นเพราะ compiler ต้องรู้ว่าจะไปหา header files ได้ที่ไหน เมื่อเขียน #include "sensor.h" compiler จะค้นหาไฟล์ใน directories ที่ระบุไว้ใน INCLUDE_DIRS หากไม่ระบุ compiler จะหาได้เฉพาะใน current directory และ system directories 
+
 5. **Git Ignore**: ไฟล์ .gitignore ช่วยอะไรในการจัดการ ESP32 project?
+ตอบ ไฟล์ .gitignore ช่วยจัดการ ESP32 project โดยป้องกันไม่ให้ไฟล์ที่ไม่จำเป็นหรือ auto-generated เข้าไปใน version control เช่น build artifacts, temporary files, IDE configuration files และ binary files ที่มีขนาดใหญ่ ทำให้ repository มีขนาดเล็กและไม่มี conflicts จากไฟล์ที่แต่ละคนสร้างขึ้นเอง
+
 6. **Task Management**: การใช้ FreeRTOS task ในโมดูล LED ช่วยอะไร?
+ตอบ การใช้ FreeRTOS task ในโมดูล LED ช่วยให้ LED สามารถทำงานแบบ non-blocking คือสามารถกระพริบหรือเปลี่ยนสีได้อย่างต่อเนื่องโดยไม่หยุดการทำงานของ tasks อื่น การใช้ vTaskDelay แทน blocking delay ทำให้ system สามารถ schedule tasks อื่นทำงานในช่วงเวลาที่ LED task รอได้ และสามารถควบคุม LED หลายดวงพร้อมกันได้อย่างอิสระ
 7. **Code Organization**: ข้อดีของการแยกโมดูล sensor, display, led เป็นไฟล์แยกคืออะไร?
+ตอบ ข้อดีของการแยกโมดูล sensor, display, led เป็นไฟล์แยกคือการ maintainability ที่สูงขึ้น เพราะแต่ละโมดูลมีหน้าที่ชัดเจน เมื่อต้องแก้ไขหรือเพิ่มฟีเจอร์เฉพาะ sensor ก็แก้เฉพาะไฟล์นั้น การ testing ทำได้ง่ายกว่าเพราะสามารถ test แต่ละโมดูลแยกกัน การ reuse โค้ดในโปรเจ็กต์อื่นทำได้ง่าย และการทำงานเป็นทีมมีประสิทธิภาพมากขึ้นเพราะแต่ละคนสามารถรับผิดชอบโมดูลต่างกันได้ นอกจากนี้ยังช่วยลดความซับซ้อนในการ compile และ debug เพราะ scope ของปัญหาจะจำกัดอยู่ในโมดูลที่เกี่ยวข้องเท่านั้น
 
 ## 📋 ผลลัพธ์ที่คาดหวัง
 
@@ -682,24 +694,32 @@ Lab6_2/
 ## 💡 บันทึกผลการทดลอง
 
 **ขั้นตอนที่ 1 (เฉพาะ sensor.c):**
-- จำนวนไฟล์ source: _______
-- ขนาด binary: _______ bytes
-- การทำงาน: _________________
+- จำนวนไฟล์ source: 2 ไฟล์ (lab6_2_multiple_files.c + sensor.c)
+- ขนาด binary: 150 KB
+- การทำงาน: แสดงการทำงาน sensor และอ่านข้อมูลจำลอง
 
 **ขั้นตอนที่ 2 (เพิ่ม display.c):**
-- จำนวนไฟล์ source: _______
-- ขนาด binary: _______ bytes
-- การทำงาน: _________________
+- จำนวนไฟล์ source: 3 ไฟล์ (lab6_2_multiple_files.c + sensor.c + display.c)
+- ขนาด binary:160 KB
+- การทำงาน: เพิ่มการแสดงผลข้อมูลและข้อความผ่าน display module
 
 **ขั้นตอนที่ 3 (เพิ่ม led.c):**
-- จำนวนไฟล์ source: _______
-- ขนาด binary: _______ bytes
-- การทำงาน: _________________
-
+- จำนวนไฟล์ source: 4 ไฟล์ (lab6_2_multiple_files.c + sensor.c + display.c + led.c)
+- ขนาด binary: 161 KB
+- การทำงาน:  เพิ่ม LED task ที่กะพริบทุก 3 วินาที แบบ parallel กับงานอื่น
 **สังเกต:**
 - การเพิ่มไฟล์ source ส่งผลต่อขนาด binary อย่างไร?
-- LED กะพริบทุกกี่วินาที?
+ตอบ แต่ละไฟล์เพิ่มขนาดประมาณ 5-10 KB เนื่องจาก code และ string literals เพิ่มขึ้น
+
+- LED กะพริบทุกกี่วินาที
+ตอบ ทุก 3 วินาที (ตาม vTaskDelay(pdMS_TO_TICKS(3000)))
+
 - แต่ละโมดูลแสดงข้อมูล file และ line อย่างไร?
+ตอบ ใช้ __FILE__ และ __LINE__ macros เพื่อแสดงชื่อไฟล์และบรรทัดที่เรียก function  ช่วยใน debugging
+Flash Code ใช้ 62,434 bytes สำหรับ program code
+IRAM ใช้ 53,247 bytes (40.62%)
+DRAM ใช้ 11,952 bytes (6.61%)
+รวมขนาด image ทั้งหมด 164,873 bytes
 
 ## 🛠️ การแก้ไขปัญหาที่พบบ่อย
 
