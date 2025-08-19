@@ -338,11 +338,22 @@ void app_main(void)
 ## 🔍 คำถามทบทวน
 
 1. **Docker vs Native Setup**: อธิบายข้อดีของการใช้ Docker เปรียบเทียบกับการติดตั้ง ESP-IDF บน host system
+Docker ติดตั้งง่าย สภาพแวดล้อมคงที่ แชร์สะดวก; Native เร็วกว่า ใช้เครื่องมือ GUI และ debug hardware ได้ง่าย
+
 2. **Build Process**: อธิบายขั้นตอนการ build ของ ESP-IDF ใน Docker container ตั้งแต่ source code จนได้ binary
+Docker รัน idf.py build → CMake สร้าง config → Ninja compile → ได้ binary ไฟล์ในโฟลเดอร์ build/
+
 3. **CMake Files**: บทบาทของไฟล์ CMakeLists.txt แต่ละไฟล์คืออะไร และทำงานอย่างไรใน Docker environment?
+ไฟล์ root CMakeLists.txt ตั้งชื่อโปรเจกต์และรวม components; ไฟล์ใน main/ ระบุ source และ register component; Docker ใช้เหมือน native
+
 4. **Git Ignore**: ไฟล์ .gitignore มีความสำคัญอย่างไรสำหรับ ESP32 project development?
+ใช้กันไฟล์ที่ไม่จำเป็น เช่น build/, ไฟล์ชั่วคราว, log ออกจาก Git → ทำให้ repo สะอาดและไม่ใหญ่
+
 5. **Container Persistence**: ข้อมูลใดบ้างที่จะหายไปเมื่อ restart container และข้อมูลใดที่จะอยู่ต่อ?
+ข้อมูลใน container หายเมื่อปิด ถ้าไม่ mount หรือใช้ volume; ไฟล์ที่ mount จาก host จะยังอยู่
+
 6. **Development Workflow**: เปรียบเทียบ workflow การพัฒนาระหว่างการใช้ Docker กับการทำงานบน native system
+Docker setup ง่าย แชร์ง่าย แต่ debug ยากกว่า; Native ทำงานเร็วกว่าและเหมาะกับการ debug เชิงลึก
 
 ## 📋 ผลลัพธ์ที่คาดหวัง
 
