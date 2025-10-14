@@ -338,11 +338,30 @@ void app_main(void)
 ## 🔍 คำถามทบทวน
 
 1. **Docker vs Native Setup**: อธิบายข้อดีของการใช้ Docker เปรียบเทียบกับการติดตั้ง ESP-IDF บน host system
+ตอบ ทำงานได้ทุกระบบos ทุกคนเป็นเวอร์ชั่นเดียวกัน
 2. **Build Process**: อธิบายขั้นตอนการ build ของ ESP-IDF ใน Docker container ตั้งแต่ source code จนได้ binary
+ตอบ 1. idf.py จะสั่งให้ CMake อ่านไฟล์ CMakeLists.txt ทั้งหมดในโปรเจค 
+    2. CMake จะสั่งให้ Compiler แปลงโค้ดภาษา C ทุกไฟล์ให้กลายเป็น Object Code (.o)
+    3. Linker จะนำไฟล์ .o ทั้งหมดมารวมกับ Library สำเร็จรูปของ ESP-IDF แล้วประกอบร่างกันเป็นไฟล์โปรแกรมสมบูรณ์ไฟล์เดียว เรียกว่าไฟล์ .elf
+    4. แปลงไฟล์ .elf ให้กลายเป็นไฟล์ .bin 
+
 3. **CMake Files**: บทบาทของไฟล์ CMakeLists.txt แต่ละไฟล์คืออะไร และทำงานอย่างไรใน Docker environment?
+ตอบ CMakeLists.txt ตั้งชื่อโปรเจค และสั่งให้ไปดึงกฎการ build หลักของ ESP-IDF มาใช้
+    main/CMakeLists.txt มีหน้าที่รับผิดชอบcomponent ที่ชื่อ main เท่านั้น โดยจะบอกว่าใน main มีไฟล์ .c อะไรบ้างที่ต้องเอาไป build
+
 4. **Git Ignore**: ไฟล์ .gitignore มีความสำคัญอย่างไรสำหรับ ESP32 project development?
+ตอบ ตอนอัพขึ้นgithubจะได้ไม่ไปทั้งหมด
 5. **Container Persistence**: ข้อมูลใดบ้างที่จะหายไปเมื่อ restart container และข้อมูลใดที่จะอยู่ต่อ?
+ตอบ ข้อมูลที่จะอยู่ต่อ: คือข้อมูล ทั้งหมดที่อยู่ในโฟลเดอร์
+    ข้อมูลที่จะหายไป: คือไฟล์ที่สร้างไว้นอกโฟลเดอร์ /project ใน container 
 6. **Development Workflow**: เปรียบเทียบ workflow การพัฒนาระหว่างการใช้ Docker กับการทำงานบน native system
+ตอบ Workflow แบบ Native:ติดตั้ง ESP-IDF และเครื่องมือทั้งหมดลงบน OS ของเราโดยตรง (อาจจะยุ่งยากและใช้เวลานาน)เปิด Terminal -> เข้าโฟลเดอร์โปรเจค -> รัน idf.py build
+
+Workflow แบบ Docker:
+ติดตั้ง Docker
+เปิด Terminal -> เข้าโฟลเดอร์โปรเจค -> รัน docker-compose up -d เพื่อเปิด Environment
+ใช้คำสั่งผ่าน docker exec ... เพื่อ build หรือทำอย่างอื่น
+
 
 ## 📋 ผลลัพธ์ที่คาดหวัง
 
