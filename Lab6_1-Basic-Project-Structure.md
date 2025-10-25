@@ -205,7 +205,7 @@ ls build/
 idf.py size
 
 # บันทึกภาพตาราง ใส่ในไฟล์ส่งงาน
-
+![alt text](image-5.png)
 # ดูรายละเอียดขนาดตาม component
 idf.py size-components
 
@@ -213,7 +213,7 @@ idf.py size-components
 idf.py size-components > size-components.txt
 
 # แล้วแนบไฟล์ size-components.txt ในโฟลเดอร์ส่งงาน
-
+![alt text](image-6.png)
 # ดูรายละเอียดขนาดตาม source file
 idf.py size-files
 
@@ -221,7 +221,7 @@ idf.py size-files
 idf.py size-files > size-files.txt
 
 # แล้วแนบไฟล์ size-files.txt ในโฟลเดอร์ส่งงาน
-
+![alt text](image-7.png)
 ```
 
 
